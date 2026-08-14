@@ -70,6 +70,15 @@ jobs:
 
           ditto -c -k --sequesterRsrc --keepParent "$PACKAGE_DIR" "$PACKAGE_ZIP"
 
+          VERIFY_DIR="release/verify-macos-package"
+          rm -rf "$VERIFY_DIR"
+          mkdir -p "$VERIFY_DIR"
+          ditto -x -k "$PACKAGE_ZIP" "$VERIFY_DIR"
+          VERIFY_APP="$VERIFY_DIR/Video Metronome Editor macOS/Video Metronome Editor.app"
+          test -f "$VERIFY_APP/Contents/Info.plist"
+          test -x "$VERIFY_APP/Contents/MacOS/Electron"
+          test -e "$VERIFY_APP/Contents/Frameworks/Electron Framework.framework/Electron Framework"
+
       - name: Upload macOS package
         uses: actions/upload-artifact@v4
         with:

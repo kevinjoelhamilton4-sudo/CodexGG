@@ -29,7 +29,7 @@ if (!existsSync(path.join(outDir, 'main', 'index.js'))) {
 
 await rm(releaseDir, { recursive: true, force: true })
 await mkdir(releaseDir, { recursive: true })
-await cp(electronApp, appBundle, { recursive: true })
+dittoCopy(electronApp, appBundle)
 
 await mkdir(appDir, { recursive: true })
 await cp(outDir, path.join(appDir, 'out'), { recursive: true })
@@ -85,6 +85,7 @@ await writeFile(
 )
 
 adHocSign(appBundle)
+verifyAppBundle(appBundle)
 
 console.log(`Packaged ${appBundle}`)
 
@@ -148,6 +149,31 @@ function adHocSign(appBundlePath) {
     return
   }
   console.log('Applied local ad-hoc signature.')
+}
+
+function dittoCopy(source, destination) {
+  const result = spawnSync('ditto', [source, destination], {
+    encoding: 'utf8'
+  })
+  if (result.error) {
+    throw new Error(`ditto copy failed: ${result.error.message}`)
+  }
+  if (result.status !== 0) {
+    throw new Error(`ditto copy failed:\n${result.stderr || result.stdout}`)
+  }
+}
+
+function verifyAppBundle(appBundlePath) {
+  const requiredPaths = [
+    path.join(appBundlePath, 'Contents', 'Info.plist'),
+    path.join(appBundlePath, 'Contents', 'MacOS', 'Electron'),
+    path.join(appBundlePath, 'Contents', 'Frameworks', 'Electron Framework.framework', 'Electron Framework')
+  ]
+
+  const missing = requiredPaths.filter((requiredPath) => !existsSync(requiredPath))
+  if (missing.length > 0) {
+    throw new Error(`Packaged app bundle is missing required macOS files:\n${missing.join('\n')}`)
+  }
 }
 
 function assertInside(parent, child) {
