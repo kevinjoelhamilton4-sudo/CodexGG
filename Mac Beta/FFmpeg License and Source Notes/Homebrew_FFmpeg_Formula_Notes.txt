@@ -1,0 +1,18 @@
+Homebrew FFmpeg Formula Notes
+
+The macOS setup guide recommends Homebrew as the simplest path for many Mac users because Homebrew publishes an ffmpeg formula that installs both ffmpeg and ffprobe.
+
+Current Homebrew formula page:
+https://formulae.brew.sh/formula/ffmpeg
+
+Install command shown by Homebrew:
+brew install ffmpeg
+
+Common installed tool folders:
+
+- Apple Silicon Macs: /opt/homebrew/bin
+- Intel Macs: /usr/local/bin
+
+The Homebrew formula page should be checked again before distribution because formula versions, bottle availability, dependencies, and license metadata can change.
+
+Last checked: 14 August 2026

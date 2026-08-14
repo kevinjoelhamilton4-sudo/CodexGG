@@ -1,0 +1,50 @@
+Video Metronome Editor - Third-Party Notices
+
+This notice file is a starting point for distribution review. Confirm the final
+dependency list and notices before shipping commercially.
+
+Electron and Chromium
+---------------------
+The packaged Electron runtime includes Electron and Chromium license files in
+the release folder:
+
+- LICENSE
+- LICENSES.chromium.html
+
+Keep those files with any distributed build.
+
+JavaScript dependencies in this project
+---------------------------------------
+The application source declares these direct dependencies:
+
+- @vitejs/plugin-react
+- electron
+- electron-vite
+- lucide-react
+- react
+- react-dom
+
+The development toolchain declares:
+
+- @types/node
+- @types/react
+- @types/react-dom
+- typescript
+- vite
+
+These projects are generally distributed under permissive open source licenses,
+but a final release should keep the exact installed package license texts with
+the build or verify them during release packaging.
+
+FFmpeg
+------
+FFmpeg is not bundled by default by this project's package script.
+
+If you bundle ffmpeg.exe and ffprobe.exe, you must review that specific FFmpeg
+build's license and comply with its redistribution requirements. The previously
+bundled gyan.dev essentials build reported GPLv3-or-later terms because it was
+built with --enable-gpl, --enable-version3, and --enable-static.
+
+Commercial sale is possible under GPL, but GPL redistribution obligations are
+usually not suitable for a closed-source proprietary desktop app unless they are
+handled deliberately.

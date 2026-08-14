@@ -1,0 +1,26 @@
+FFmpeg Third-Party Software Notice for macOS
+
+FFmpeg is third-party open-source software. It is not owned by Video Metronome Editor and is not sold as part of Video Metronome Editor.
+
+Video Metronome Editor can use FFmpeg and FFprobe to export videos. This macOS app package does not bundle FFmpeg. The user may install FFmpeg separately, then select the folder containing the runnable ffmpeg and ffprobe command-line tools inside Video Metronome Editor.
+
+Common macOS FFmpeg folders include:
+
+/opt/homebrew/bin
+/usr/local/bin
+
+FFmpeg remains subject to its own open-source license terms. You can learn more about FFmpeg, source code, download options, and legal information at:
+
+https://ffmpeg.org/
+https://ffmpeg.org/download.html
+https://ffmpeg.org/legal.html
+
+For users who install FFmpeg through Homebrew, Homebrew's current FFmpeg formula page is:
+
+https://formulae.brew.sh/formula/ffmpeg
+
+No ownership of FFmpeg is claimed. FFmpeg copyright, trademarks, source code, license terms, and notices remain with the FFmpeg project, its contributors, and any distributor used by the customer.
+
+Video Metronome Editor is responsible only for the Video Metronome Editor application. FFmpeg is provided separately by the FFmpeg project or the customer's chosen distributor, under its own terms.
+
+Last checked: 14 August 2026

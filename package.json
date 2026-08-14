@@ -1,0 +1,32 @@
+{
+  "name": "video-metronome-editor",
+  "version": "0.1.0",
+  "description": "Desktop editor for adding a metronome-style beat overlay to videos.",
+  "license": "UNLICENSED",
+  "author": "",
+  "main": "out/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "package:win": "tsc --noEmit && electron-vite build && node scripts/package-win.mjs",
+    "package:mac": "tsc --noEmit && electron-vite build && node scripts/package-mac.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^39.2.7",
+    "electron-vite": "^4.0.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

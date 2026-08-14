@@ -1,0 +1,49 @@
+Video Metronome Editor - End User License Agreement
+
+This starter EULA is provided for commercial packaging preparation and should be
+reviewed by a qualified lawyer before public sale.
+
+1. License
+Subject to payment of applicable fees and compliance with this agreement, you
+are granted a limited, non-exclusive, non-transferable license to install and use
+Video Metronome Editor for creating and exporting video overlays.
+
+2. Ownership
+Video Metronome Editor is licensed, not sold. All rights not expressly granted
+are reserved by the owner of the software.
+
+3. Restrictions
+You may not resell, sublicense, rent, lease, distribute, reverse engineer,
+decompile, or attempt to derive the source code of the software, except where
+those restrictions are prohibited by applicable law.
+
+4. User Content
+You retain ownership of videos, images, projects, and exports you create with
+the software. You are responsible for having the rights required to process and
+distribute your own content.
+
+5. Third-Party Components
+The software includes third-party open source components. Their notices are
+provided in THIRD_PARTY_NOTICES.txt and, for Electron/Chromium, in the included
+LICENSE and LICENSES.chromium.html files. Those third-party licenses apply to
+their respective components.
+
+6. FFmpeg
+This commercial-safe build does not bundle FFmpeg. Export features require the
+user to select a folder containing FFmpeg and FFprobe. On Windows these are
+normally ffmpeg.exe and ffprobe.exe; on macOS these are normally ffmpeg and
+ffprobe. If FFmpeg is distributed with a future build, that FFmpeg build's
+license terms and any codec patent requirements must be reviewed and followed.
+
+7. No Warranty
+To the maximum extent permitted by law, the software is provided "as is" without
+warranties of any kind, whether express, implied, or statutory.
+
+8. Limitation of Liability
+To the maximum extent permitted by law, the software owner will not be liable
+for indirect, incidental, special, consequential, or punitive damages, or for
+lost profits, data loss, business interruption, or substitute software costs.
+
+9. Termination
+This license terminates automatically if you materially breach this agreement.
+Upon termination, you must stop using the software and remove your copies.

@@ -1,0 +1,43 @@
+FFmpeg Source and Redistribution Notes for macOS
+
+These files are included for customers who need FFmpeg information while using Video Metronome Editor on macOS. The macOS app package does not bundle FFmpeg, and FFmpeg is not sold as part of Video Metronome Editor.
+
+Video Metronome Editor looks for two runnable command-line tools:
+
+- ffmpeg
+- ffprobe
+
+Common macOS locations after a Homebrew install are:
+
+- /opt/homebrew/bin
+- /usr/local/bin
+
+FFmpeg official site:
+https://ffmpeg.org/
+
+FFmpeg download and source page:
+https://ffmpeg.org/download.html
+
+FFmpeg source repositories:
+https://git.ffmpeg.org/ffmpeg.git
+https://github.com/FFmpeg/FFmpeg
+
+Homebrew FFmpeg formula:
+https://formulae.brew.sh/formula/ffmpeg
+
+Homebrew install page:
+https://brew.sh/
+
+License files included in this folder:
+
+- FFmpeg_LICENSE.md
+- FFmpeg_COPYING_GPLv3.txt
+- Homebrew_FFmpeg_Formula_Notes.txt
+
+Important redistribution note:
+
+If you send FFmpeg binary files to a customer, keep the license/source notes for that exact FFmpeg build with the FFmpeg files. Different FFmpeg builds can have different license obligations depending on enabled codecs and libraries. The Homebrew formula page currently identifies the ffmpeg formula as GPL-3.0-or-later, so treat Homebrew-installed FFmpeg as GPL-covered unless you have verified otherwise for the exact build you distribute.
+
+If you do not distribute FFmpeg and the customer installs FFmpeg themselves, these notes are informational support material. FFmpeg remains third-party open-source software under its own license terms.
+
+Last checked: 14 August 2026
