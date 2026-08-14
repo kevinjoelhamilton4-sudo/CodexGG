@@ -49,7 +49,7 @@ Export needs FFmpeg and FFprobe. On Windows these are normally `ffmpeg.exe` and
 
 For commercial/proprietary distribution, do not bundle GPL FFmpeg builds unless you are prepared to comply with GPL redistribution requirements. The current package script does not bundle FFmpeg by default. Users can select their own FFmpeg folder inside the app with the **FFmpeg** button.
 
-For internal testing only, you can opt in to bundling FFmpeg by setting `BUNDLE_FFMPEG=1` before packaging and placing both files in one of these folders:
+Optional FFmpeg bundling is disabled by default. To opt in for a build where you are prepared to meet FFmpeg's redistribution requirements, set `BUNDLE_FFMPEG=1` before packaging and place both files in one of these folders:
 
 ```text
 vendor\ffmpeg\bin

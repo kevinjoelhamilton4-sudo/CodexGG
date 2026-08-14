@@ -29,14 +29,14 @@ jobs:
       - name: Build app
         run: pnpm run package:mac
 
-      - name: Create sendable package
+      - name: Create macOS package
         shell: bash
         run: |
           set -euo pipefail
           ARCH="$(node -p "process.arch")"
           RELEASE_DIR="release/VideoMetronomeEditor-mac-$ARCH"
-          PACKAGE_DIR="release/Video Metronome Editor macOS - Send to Client"
-          PACKAGE_ZIP="release/Video_Metronome_Editor_macOS_Send_To_Client.zip"
+          PACKAGE_DIR="release/Video Metronome Editor macOS"
+          PACKAGE_ZIP="release/Video_Metronome_Editor_macOS.zip"
 
           test -d "$RELEASE_DIR/Video Metronome Editor.app"
 
@@ -51,35 +51,28 @@ jobs:
             fi
           done
 
-          if [[ -f "Mac Beta/FFmpeg Third-Party Disclaimer.txt" ]]; then
-            cp "Mac Beta/FFmpeg Third-Party Disclaimer.txt" "$PACKAGE_DIR/FFmpeg Third-Party Disclaimer.txt"
+          if [[ -f "macos-support/FFmpeg Third-Party Disclaimer.txt" ]]; then
+            cp "macos-support/FFmpeg Third-Party Disclaimer.txt" "$PACKAGE_DIR/FFmpeg Third-Party Disclaimer.txt"
           fi
 
-          if [[ -f "Mac Beta/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf" ]]; then
-            cp "Mac Beta/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf" "$PACKAGE_DIR/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf"
+          if [[ -f "macos-support/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf" ]]; then
+            cp "macos-support/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf" "$PACKAGE_DIR/Video_Metronome_Editor_FFmpeg_Setup_Guide_macOS.pdf"
           fi
 
-          if [[ -d "Mac Beta/FFmpeg License and Source Notes" ]]; then
-            ditto "Mac Beta/FFmpeg License and Source Notes" "$PACKAGE_DIR/FFmpeg License and Source Notes"
+          if [[ -d "macos-support/FFmpeg License and Source Notes" ]]; then
+            ditto "macos-support/FFmpeg License and Source Notes" "$PACKAGE_DIR/FFmpeg License and Source Notes"
           fi
 
-          if [[ -f "Mac Beta/Install_FFmpeg_for_Video_Metronome_Editor.command" ]]; then
-            cp "Mac Beta/Install_FFmpeg_for_Video_Metronome_Editor.command" "$PACKAGE_DIR/Install_FFmpeg_for_Video_Metronome_Editor.command"
+          if [[ -f "macos-support/Install_FFmpeg_for_Video_Metronome_Editor.command" ]]; then
+            cp "macos-support/Install_FFmpeg_for_Video_Metronome_Editor.command" "$PACKAGE_DIR/Install_FFmpeg_for_Video_Metronome_Editor.command"
             chmod +x "$PACKAGE_DIR/Install_FFmpeg_for_Video_Metronome_Editor.command"
           fi
 
           ditto -c -k --sequesterRsrc --keepParent "$PACKAGE_DIR" "$PACKAGE_ZIP"
 
-      - name: Upload customer package
+      - name: Upload macOS package
         uses: actions/upload-artifact@v4
         with:
-          name: Video_Metronome_Editor_macOS_Send_To_Client
-          path: release/Video_Metronome_Editor_macOS_Send_To_Client.zip
-          if-no-files-found: error
-
-      - name: Upload raw app release folder
-        uses: actions/upload-artifact@v4
-        with:
-          name: Video_Metronome_Editor_macOS_Raw_Release
-          path: release/VideoMetronomeEditor-mac-*
+          name: Video_Metronome_Editor_macOS
+          path: release/Video_Metronome_Editor_macOS.zip
           if-no-files-found: error

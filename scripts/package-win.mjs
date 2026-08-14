@@ -78,7 +78,7 @@ await writeFile(
       ? 'FFmpeg was bundled into resources\\bin. Confirm its license before distributing this build.'
       : 'FFmpeg was not bundled. In the app, use the FFmpeg button to select a folder containing ffmpeg.exe and ffprobe.exe.',
     '',
-    'For internal testing only, set BUNDLE_FFMPEG=1 and place ffmpeg.exe and ffprobe.exe in one of these before packaging:',
+    'Optional FFmpeg bundling is disabled by default. To opt in, set BUNDLE_FFMPEG=1 and place ffmpeg.exe and ffprobe.exe in one of these before packaging:',
     '- VideoMetronomeEditor\\vendor\\ffmpeg\\bin',
     '- VideoMetronomeEditor\\vendor\\ffmpeg',
     '- VideoMetronomeEditor\\bin',
